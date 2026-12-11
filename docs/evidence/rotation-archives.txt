@@ -1,0 +1,8 @@
+﻿task-manager.2026-12-12.0.log.gz	1521
+task-manager.2026-12-12.1.log.gz	1012
+task-manager.2026-12-12.2.log.gz	982
+task-manager.2026-12-12.3.log.gz	970
+task-manager.2026-12-12.4.log.gz	964
+task-manager.2026-12-12.5.log.gz	956
+task-manager.2026-12-12.6.log.gz	939
+task-manager.2026-12-12.7.log.gz	934

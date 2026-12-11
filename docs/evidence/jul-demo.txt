@@ -1,0 +1,9 @@
+Dec 12, 2026 1:48:02 AM by.edu.example.taskmanager.logging.JulLoggingDemo main
+INFO: JUL: application started
+Dec 12, 2026 1:48:02 AM by.edu.example.taskmanager.logging.JulLoggingDemo main
+WARNING: JUL: demonstration warning
+Dec 12, 2026 1:48:02 AM by.edu.example.taskmanager.logging.JulLoggingDemo main
+SEVERE: JUL: exception example
+java.lang.IllegalStateException: demo
+	at by.edu.example.taskmanager.logging.JulLoggingDemo.main(JulLoggingDemo.java:27)
+
