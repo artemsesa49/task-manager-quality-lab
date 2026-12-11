@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ApiExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Task Manager Quality Lab</a> &gt; <a href="index.source.html" class="el_package">by.edu.example.taskmanager.web</a> &gt; <span class="el_source">ApiExceptionHandler.java</span></div><h1>ApiExceptionHandler.java</h1><pre class="source lang-java linenums">package by.edu.example.taskmanager.web;
+
+import by.edu.example.taskmanager.dto.ApiError;
+import by.edu.example.taskmanager.exception.InvalidTaskDataException;
+import by.edu.example.taskmanager.exception.InvalidTaskPriorityException;
+import by.edu.example.taskmanager.exception.TaskNotFoundException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+import java.time.Instant;
+import java.util.Optional;
+
+/** Централизованно преобразует исключения приложения в согласованные HTTP-ответы. */
+@RestControllerAdvice
+<span class="fc" id="L22">public class ApiExceptionHandler {</span>
+
+<span class="fc" id="L24">    private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);</span>
+
+    @ExceptionHandler(TaskNotFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; handleNotFound(TaskNotFoundException exception) {
+<span class="fc" id="L28">        log.warn(&quot;Task not found: id={}&quot;, exception.getTaskId());</span>
+<span class="fc" id="L29">        return error(HttpStatus.NOT_FOUND, exception.getMessage());</span>
+    }
+
+    @ExceptionHandler(InvalidTaskPriorityException.class)
+    public ResponseEntity&lt;ApiError&gt; handleInvalidPriority(InvalidTaskPriorityException exception) {
+<span class="fc" id="L34">        log.warn(&quot;Request rejected: unknown task priority&quot;);</span>
+<span class="fc" id="L35">        log.debug(&quot;Priority parsing cause type: {}&quot;,</span>
+<span class="fc" id="L36">                exception.getCause().getClass().getSimpleName());</span>
+<span class="fc" id="L37">        return error(HttpStatus.BAD_REQUEST, &quot;Недопустимый приоритет задачи&quot;);</span>
+    }
+
+    @ExceptionHandler(InvalidTaskDataException.class)
+    public ResponseEntity&lt;ApiError&gt; handleInvalidTaskData(InvalidTaskDataException exception) {
+<span class="nc" id="L42">        log.warn(&quot;Request rejected: {}&quot;, exception.getMessage());</span>
+<span class="nc" id="L43">        return error(HttpStatus.BAD_REQUEST, exception.getMessage());</span>
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ApiError&gt; handleValidation(MethodArgumentNotValidException exception) {
+<span class="nc" id="L48">        String message = exception.getBindingResult().getFieldErrors().stream()</span>
+<span class="nc" id="L49">                .findFirst()</span>
+<span class="nc" id="L50">                .map(fieldError -&gt; fieldError.getDefaultMessage())</span>
+<span class="nc" id="L51">                .orElse(&quot;Входные данные не прошли проверку&quot;);</span>
+<span class="nc" id="L52">        log.warn(&quot;Request validation failed&quot;);</span>
+<span class="nc" id="L53">        return error(HttpStatus.BAD_REQUEST, message);</span>
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity&lt;ApiError&gt; handleTypeMismatch(MethodArgumentTypeMismatchException exception) {
+<span class="nc" id="L58">        log.warn(&quot;Request parameter type mismatch: parameter={}&quot;, exception.getName());</span>
+<span class="nc" id="L59">        return error(HttpStatus.BAD_REQUEST, &quot;Недопустимый формат параметра &quot; + exception.getName());</span>
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity&lt;ApiError&gt; handleUnreadableBody(HttpMessageNotReadableException exception) {
+<span class="nc" id="L64">        log.warn(&quot;Request body could not be parsed&quot;);</span>
+<span class="nc" id="L65">        return error(HttpStatus.BAD_REQUEST, &quot;Некорректное тело запроса или значение поля&quot;);</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ApiError&gt; handleUnexpected(Exception exception) {
+        // Полная трассировка сохраняется в журнале, но не раскрывается клиенту.
+<span class="nc" id="L71">        log.error(&quot;Unhandled server exception&quot;, exception);</span>
+<span class="nc" id="L72">        return error(HttpStatus.INTERNAL_SERVER_ERROR, &quot;Внутренняя ошибка сервера&quot;);</span>
+    }
+
+    private ResponseEntity&lt;ApiError&gt; error(HttpStatus status, String message) {
+<span class="fc" id="L76">        ApiError body = new ApiError(</span>
+<span class="fc" id="L77">                Instant.now(),</span>
+<span class="fc" id="L78">                status.value(),</span>
+<span class="fc" id="L79">                status.getReasonPhrase(),</span>
+<span class="fc" id="L80">                Optional.ofNullable(message).orElse(&quot;Ошибка запроса&quot;));</span>
+<span class="fc" id="L81">        return ResponseEntity.status(status).body(body);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.15.202606040825</span></div></body></html>

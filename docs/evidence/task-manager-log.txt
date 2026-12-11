@@ -4,4 +4,27 @@
 2026-12-12 01:49:47.758 INFO  [http-nio-8081-exec-4] [requestId=65d69455] b.e.e.t.service.TaskService - Task created: id=1, priority=HIGH
 2026-12-12 01:49:47.857 WARN  [http-nio-8081-exec-5] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
 2026-12-12 01:49:47.857 DEBUG [http-nio-8081-exec-5] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Priority parsing cause type: IllegalArgumentException
-2026-12-12 01:49:47.896 WARN  [http-nio-8081-exec-6] [requestId=demo-req-404] b.e.e.t.web.ApiExceptionHandler - Task not found: id=999999
+2026-12-12 01:51:43.391 WARN  [http-nio-auto-1-exec-7] [requestId=7d4c0c07] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-12 01:51:43.411 INFO  [http-nio-auto-1-exec-8] [requestId=1370283f] b.e.e.t.service.TaskService - Task created: id=4, priority=LOW
+2026-12-12 01:51:43.426 INFO  [http-nio-auto-1-exec-9] [requestId=9b555097] b.e.e.t.service.TaskService - Task status changed: id=4, status=IN_PROGRESS
+2026-12-12 01:51:43.448 INFO  [http-nio-auto-1-exec-10] [requestId=b7e99cc7] b.e.e.t.service.TaskService - Task priority changed: id=4, priority=HIGH
+2026-12-12 02:02:59.574 DEBUG [http-nio-8081-exec-1] [requestId=7cdb9d71] b.e.e.t.service.TaskService - Loading all tasks; count=0
+2026-12-12 02:03:00.088 DEBUG [http-nio-8081-exec-2] [requestId=fabc6cfd] b.e.e.t.service.TaskService - Creating task: priority=HIGH
+2026-12-12 02:03:00.091 INFO  [http-nio-8081-exec-2] [requestId=fabc6cfd] b.e.e.t.service.TaskService - Task created: id=1, priority=HIGH
+2026-12-12 02:03:00.332 DEBUG [http-nio-8081-exec-3] [requestId=e1ad6248] b.e.e.t.service.TaskService - Creating task: priority=HIGH
+2026-12-12 02:03:00.333 INFO  [http-nio-8081-exec-3] [requestId=e1ad6248] b.e.e.t.service.TaskService - Task created: id=2, priority=HIGH
+2026-12-12 02:03:00.342 DEBUG [http-nio-8081-exec-4] [requestId=70639178] b.e.e.t.service.TaskService - Creating task: priority=HIGH
+2026-12-12 02:03:00.345 INFO  [http-nio-8081-exec-4] [requestId=70639178] b.e.e.t.service.TaskService - Task created: id=3, priority=HIGH
+2026-12-12 02:03:00.351 DEBUG [http-nio-8081-exec-5] [requestId=a491b853] b.e.e.t.service.TaskService - Creating task: priority=HIGH
+2026-12-12 02:03:00.351 INFO  [http-nio-8081-exec-5] [requestId=a491b853] b.e.e.t.service.TaskService - Task created: id=4, priority=HIGH
+2026-12-12 02:03:00.361 DEBUG [http-nio-8081-exec-6] [requestId=2386b1bc] b.e.e.t.service.TaskService - Creating task: priority=HIGH
+2026-12-12 02:03:00.362 INFO  [http-nio-8081-exec-6] [requestId=2386b1bc] b.e.e.t.service.TaskService - Task created: id=5, priority=HIGH
+2026-12-12 02:03:00.372 DEBUG [http-nio-8081-exec-7] [requestId=bd85f16b] b.e.e.t.service.TaskService - Creating task: priority=HIGH
+2026-12-12 02:03:00.372 INFO  [http-nio-8081-exec-7] [requestId=bd85f16b] b.e.e.t.service.TaskService - Task created: id=6, priority=HIGH
+2026-12-12 02:03:00.379 DEBUG [http-nio-8081-exec-8] [requestId=5df8b10c] b.e.e.t.service.TaskService - Loading all tasks; count=6
+2026-12-12 02:03:00.399 INFO  [http-nio-8081-exec-10] [requestId=ed630bcd] b.e.e.t.service.TaskService - Task status changed: id=1, status=IN_PROGRESS
+2026-12-12 02:03:00.422 INFO  [http-nio-8081-exec-9] [requestId=2fd000cb] b.e.e.t.service.TaskService - Task priority changed: id=1, priority=LOW
+2026-12-12 02:03:00.427 INFO  [http-nio-8081-exec-1] [requestId=ee2cedd5] b.e.e.t.service.TaskService - Task deleted: id=2
+2026-12-12 02:03:00.447 WARN  [http-nio-8081-exec-2] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Request rejected: unknown task priority
+2026-12-12 02:03:00.449 DEBUG [http-nio-8081-exec-2] [requestId=demo-req-400] b.e.e.t.web.ApiExceptionHandler - Priority parsing cause type: IllegalArgumentException
+2026-12-12 02:03:00.462 WARN  [http-nio-8081-exec-3] [requestId=demo-req-404] b.e.e.t.web.ApiExceptionHandler - Task not found: id=999999
